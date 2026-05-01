@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d1b3df01455bcf4ccd1763d4d4ca7f0324858061f4611cca50c82ef7cf6c107f
-size 314
+import {v2 as cloudinary} from 'cloudinary';
+
+const connect_cloudinary =  () =>{
+    cloudinary.config({
+        cloud_name:process.env.CLOUDINARY_NAME,
+        api_key:process.env.CLOUDINARY_API_KEY,
+        api_secret:process.env.CLOUDINARY_SECRET_KEY,
+    })
+}
+
+export default connect_cloudinary;

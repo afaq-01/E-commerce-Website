@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5d3067aab69fae3d2a82ab047bde3ab2e7faeee1717751f3e00f5f60a2f5b8db
-size 405
+import express from 'express';
+
+
+import { addto_cart,update_cart,get_cart, delete_cart, decrease_quantity } from './cartController.js';
+
+const cartRouter= express.Router();
+
+cartRouter.post('/get',get_cart)
+cartRouter.post('/add',addto_cart)
+cartRouter.post('/update',update_cart)
+cartRouter.post('/delete',delete_cart)
+cartRouter.post('/decrease',decrease_quantity)
+
+
+
+export{cartRouter};

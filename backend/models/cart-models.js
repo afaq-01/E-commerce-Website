@@ -1,3 +1,18 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ef031248646cc515636d39ff0bf0000ce8e96099638cabbd8f9fa00ec5f60dbc
-size 249
+import mongoose from "mongoose";
+
+const cartSchema = new mongoose.Schema({
+  User_id: String,
+  Product_id: String,
+  nam: String,
+  price: Number,
+  sizes: Array,
+  image: Array,
+  quantity: {
+    type: Number,
+    default: 1
+  }
+});
+
+const Cart_models = mongoose.model("Cart", cartSchema);
+
+export default Cart_models;
